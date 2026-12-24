@@ -10,6 +10,10 @@ jobs:
     timeout-minutes: 60
     runs-on: ubuntu-latest
 
+    strategy:
+      matrix:
+        shard: [1, 2, 3, 4]
+
     env:
       TEST_USERNAME: ${{ secrets.TEST_USERNAME }}
       TEST_PASSWORD: ${{ secrets.TEST_PASSWORD }}
@@ -23,8 +27,8 @@ jobs:
       run: npm ci
     - name: Install Playwright Browsers
       run: npx playwright install chromium --with-deps
-    - name: Run Playwright tests --shard=1/4
-      run: npx playwright test
+    - name: Run Playwright tests 
+      run: npx playwright test --shard=${{ matrix.shard }}/4 
     - uses: actions/upload-artifact@v4.4.0
       if: ${{ !cancelled() }}
       with:
